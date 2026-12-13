@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daniel Seo Resume</title>
+<style>
+  @page { size: Letter; margin: 0.4in 0.55in; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 10.2pt;
+    line-height: 1.15;
+    color: #000;
+  }
+  a { color: #1155cc; }
+  header { text-align: center; margin-bottom: 4pt; }
+  h1 { font-size: 18pt; margin: 0 0 2pt; letter-spacing: 0.02em; }
+  header p { margin: 0; }
+  h2 {
+    font-size: 11.5pt;
+    margin: 7pt 0 2pt;
+    padding-bottom: 1pt;
+    border-bottom: 1px solid #000;
+    text-transform: uppercase;
+  }
+  .row { display: flex; justify-content: space-between; gap: 12pt; margin-top: 2pt; }
+  .row .date { font-style: italic; white-space: nowrap; }
+  ul { margin: 0; padding-left: 18pt; }
+  li { margin: 0; }
+  .skills p { margin: 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>DANIEL SEO</h1>
+  <p>Software Engineer &nbsp;|&nbsp; Python, JavaScript, Node.js &amp; AWS</p>
+  <p>Richmond, VA (open to remote) &nbsp;|&nbsp; U.S. Citizen &nbsp;|&nbsp; (804) 729-2262 &nbsp;|&nbsp; <a href="mailto:seo.daniel1022@gmail.com">seo.daniel1022@gmail.com</a></p>
+  <p><a href="https://www.linkedin.com/in/danielseo1022">linkedin.com/in/danielseo1022</a> &nbsp;|&nbsp; <a href="https://github.com/Dseo1022">github.com/Dseo1022</a> &nbsp;|&nbsp; <a href="https://dseo1022.github.io/daniel-portfolio">dseo1022.github.io/daniel-portfolio</a></p>
+</header>
+
+<h2>Education</h2>
+<div class="row"><span><b>College of William &amp; Mary</b>, Williamsburg, VA</span><span class="date">May 2026</span></div>
+<div>B.S. in Computer Science, Minor in Data Science &nbsp;|&nbsp; GPA: 3.52 &nbsp;|&nbsp; Cum Laude &nbsp;|&nbsp; Dean’s List (5 semesters)</div>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><b>Languages:</b> Python, JavaScript, Java, SQL, HTML/CSS, C, C++, C#</p>
+  <p><b>Backend &amp; Data:</b> Node.js, AWS SDK v3, MySQL, Amazon DynamoDB, IndexedDB, Spotify API, YouTube API</p>
+  <p><b>Cloud &amp; Infrastructure:</b> AWS (EC2, VPC, ALB, Auto Scaling, RDS, DynamoDB), CloudFormation (IaC), Linux</p>
+  <p><b>Data &amp; ML:</b> scikit-learn, pandas, NumPy, imbalanced-learn, matplotlib, seaborn, Jupyter</p>
+  <p><b>Tools &amp; Workflow:</b> Git, GitHub, GitHub Pages, AI-assisted development (Claude Code), LLM prompting</p>
+</div>
+
+<h2>Projects</h2>
+<div class="row"><span><b>Student Records Web App on AWS</b> &nbsp;|&nbsp; Node.js, CloudFormation, EC2, ALB, RDS (MySQL), DynamoDB</span><span class="date">Apr 2026</span></div>
+<ul>
+  <li>Defined a multi-tier AWS architecture as Infrastructure as Code in CloudFormation: a VPC with public/private subnets, security groups, an Application Load Balancer, and an Auto Scaling group scaling 1–4 instances on CPU.</li>
+  <li>Migrated the data layer from Amazon RDS (MySQL) to DynamoDB, rewriting all six CRUD operations in the Node.js data model with AWS SDK v3 (UUID keys, marshall/unmarshall) and eliminating database server provisioning.</li>
+  <li>Tested locally against a live DynamoDB table, then debugged deployment failures (load balancer 502s, failing health checks causing Auto Scaling churn) by fixing EC2 startup scripts, Node.js package versions, and a table-name bug.</li>
+</ul>
+
+<div class="row"><span><b>Song Quiz</b> &nbsp;|&nbsp; Python, Spotify API, YouTube API &nbsp;|&nbsp; <b>Winner, Best Overall (Grandest Prize), &amp;Hacks XI</b></span><span class="date">Sep 2025</span></div>
+<ul>
+  <li>Won Best Overall among 74 participants at &amp;Hacks XI with a two-person team’s multi-difficulty music guessing game.</li>
+  <li>Personally built the core game framework in Python and the Spotify and YouTube API integrations that power song retrieval, audio playback, and playlist shuffling.</li>
+</ul>
+
+<div class="row"><span><b><a href="https://github.com/Dseo1022/SongVibeCoded">Vinyl Player for Spotify</a></b> &nbsp;|&nbsp; React, Node.js, Express, Spotify Web API, OAuth 2.0</span><span class="date">May – Oct 2026</span></div>
+<ul>
+  <li>Built a turntable-style Spotify controller with a React front end that polls playback adaptively and backs off on rate limits, plus an Express server for the OAuth token exchange so the client secret never reaches the browser.</li>
+  <li>Built with Claude Code as an AI coding agent; designed the tonearm seeking, record scratching, and album-color theming.</li>
+</ul>
+
+<div class="row"><span><b><a href="https://dseo1022.github.io/fishy-diary/">Fishy Diary</a></b> &nbsp;|&nbsp; JavaScript, HTML/CSS, IndexedDB</span><span class="date">Oct 2026</span></div>
+<ul>
+  <li>Built a mobile-friendly fishing log web app that auto-fills each catch’s date, time, and GPS location by extracting photo EXIF metadata, with HEIC image support and an in-app photo editor.</li>
+  <li>Designed a local-first, privacy-conscious data model: all records stay on the device in IndexedDB with JSON backup and restore, and nothing is uploaded to a server.</li>
+  <li>Built solo with Claude Code as an AI coding agent, reviewing every change; added catch stats and personal-best badges.</li>
+</ul>
+
+<div class="row"><span><b>Election &amp; Oil Spill Prediction Models</b> &nbsp;|&nbsp; Python, scikit-learn, pandas, imbalanced-learn</span><span class="date">Fall 2025</span></div>
+<ul>
+  <li>Built a scikit-learn logistic regression pipeline classifying 3,112 U.S. counties by 2016 presidential winner from 57 features, reaching 98.3% test accuracy and 94.3% on the minority class (vs. an 85.8% majority-class baseline).</li>
+  <li>Compared OLS, LASSO, and decision-tree regressors for county vote totals; the tree cut median absolute error by about half versus OLS while keeping national totals within 1%.</li>
+  <li>Detected rare oil spills (4% of samples) with class weighting, SMOTE, and PCA across logistic regression, SVM, and random forest models, evaluated with repeated stratified 10-fold cross-validation and ROC curves.</li>
+</ul>
+
+<div class="row"><span><b>Smart Bytes Dining Decision Support System</b> &nbsp;|&nbsp; Qualtrics, Usability Testing, JavaScript</span><span class="date">Aug 2025 – Dec 2025</span></div>
+<ul>
+  <li>Originated the concept and led a 29-participant Qualtrics survey study, translating the findings into 7 design requirements; built the prototype’s front end with dietary filtering and daily meal and macro logging.</li>
+  <li>Evaluated the prototype with Think-Aloud usability testing and Nielsen’s heuristic evaluation across 5 benchmark tasks; co-authored an ACM-format research paper covering 2 campus dining halls.</li>
+</ul>
+
+<h2>Experience</h2>
+<div class="row"><span><b>Inventory Associate</b>, CarMax</span><span class="date">May 2025 – Present</span></div>
+<ul>
+  <li>Process and organize 500+ vehicles weekly in computer inventory systems, keeping records accurate and vehicles ready.</li>
+  <li>Give user feedback on Inventory Hub, CarMax’s new inventory app, from daily hands-on use.</li>
+  <li>Collaborate with a cross-functional team to uphold EH&amp;S protocols and keep operations safe and efficient.</li>
+</ul>
+
+<div class="row"><span><b>Marketing Director</b>, Korea Zero Foundation (Nonprofit)</span><span class="date">2023 – Present</span></div>
+<ul>
+  <li>Interviewed 20+ Korean War veterans and produced 10+ original videos and fliers preserving their service stories.</li>
+  <li>Lead the organization’s marketing strategy, tailoring content for distinct audiences on Instagram, Facebook, and LinkedIn.</li>
+</ul>
+
+</body>
+</html>
