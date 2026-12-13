@@ -1,20 +1,20 @@
-function setupTabs(tabSelector, panelSelector) {
-  const tabs = document.querySelectorAll(tabSelector);
-  const panels = document.querySelectorAll(panelSelector);
+// Highlight the nav link for the section currently on screen
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('main section');
 
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      tabs.forEach(function (t) { t.classList.remove('active'); });
-      panels.forEach(function (p) { p.classList.remove('active'); });
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
 
-      tab.classList.add('active');
-      document.getElementById(tab.dataset.target).classList.add('active');
+      navLinks.forEach(function (link) {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+      });
     });
-  });
-}
+  }, { rootMargin: '-30% 0px -60% 0px' });
 
-setupTabs('.nav-tab', '.page');
-setupTabs('.tab', '.panel');
+  sections.forEach(function (section) { observer.observe(section); });
+}
 
 // Twinkling stars
 const starsEl = document.getElementById('stars');
