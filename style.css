@@ -313,6 +313,11 @@ section {
   content: " \2197";
 }
 
+.details-toggle,
+.nav-link .short {
+  display: none;
+}
+
 /* Song Quiz robot sprite */
 .project-head {
   display: flex;
@@ -520,23 +525,77 @@ header {
     font-size: 1.05rem;
   }
 
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* Header buttons in a tidy 2x2 grid */
+  .cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .button {
+    text-align: center;
+  }
+
+  /* All five links fit down to 320px, each a comfortable tap target */
   nav {
     flex-wrap: nowrap;
     gap: 0;
     margin-top: 2rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  nav::-webkit-scrollbar {
-    display: none;
+    padding: 0.25rem;
   }
 
   .nav-link {
-    flex-shrink: 0;
-    padding: 0.35rem 0.5rem;
-    font-size: 0.68rem;
-    letter-spacing: 0.03em;
+    flex: 1 1 auto;
+    padding: 0.75rem 0.15rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+
+  .nav-link .full {
+    display: none;
+  }
+
+  .nav-link .short {
+    display: inline;
+  }
+
+  /* AI label on its own line instead of breaking mid-phrase */
+  .meta-extra {
+    display: block;
+  }
+
+  .meta-extra .sep {
+    display: none;
+  }
+
+  /* Cards show the first bullet until expanded */
+  .js .card.collapsible:not(.expanded) > ul:not(.tags) > li:nth-child(n+2) {
+    display: none;
+  }
+
+  .js .details-toggle {
+    display: inline-block;
+    margin-top: 0.4rem;
+    padding: 0.5rem 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: 500 0.8rem var(--mono);
+    cursor: pointer;
+  }
+
+  .details-toggle::after {
+    content: " +";
+  }
+
+  .card.expanded .details-toggle::after {
+    content: " \2212";
   }
 
   section {

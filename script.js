@@ -19,6 +19,27 @@ if (hasObserver) {
   sections.forEach(function (section) { spy.observe(section); });
 }
 
+// On phones, project cards show their first bullet with a toggle for the rest
+document.querySelectorAll('.cards .card').forEach(function (card) {
+  const list = card.querySelector('ul:not(.tags)');
+  if (!list || list.children.length < 2) return;
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'details-toggle';
+  toggle.textContent = 'Show details';
+  toggle.setAttribute('aria-expanded', 'false');
+
+  toggle.addEventListener('click', function () {
+    const expanded = card.classList.toggle('expanded');
+    toggle.textContent = expanded ? 'Hide details' : 'Show details';
+    toggle.setAttribute('aria-expanded', String(expanded));
+  });
+
+  card.classList.add('collapsible');
+  list.after(toggle);
+});
+
 // Fade content up as it scrolls into view
 const revealEls = document.querySelectorAll('h2, .card, .entry, .skill-group, #contact p');
 

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -30,8 +30,8 @@
 
 <nav aria-label="Sections">
   <a class="nav-link" href="#projects">Projects</a>
-  <a class="nav-link" href="#experience">Experience</a>
-  <a class="nav-link" href="#education">Education</a>
+  <a class="nav-link" href="#experience"><span class="full">Experience</span><span class="short">Work</span></a>
+  <a class="nav-link" href="#education"><span class="full">Education</span><span class="short">School</span></a>
   <a class="nav-link" href="#skills">Skills</a>
   <a class="nav-link" href="#contact">Contact</a>
 </nav>
@@ -63,7 +63,7 @@
 
       <article class="card">
         <h3>Vinyl Player for Spotify</h3>
-        <p class="meta">Full-stack web app · Built with AI-assisted development | May to Oct 2026</p>
+        <p class="meta">Full-stack web app | May to Oct 2026<span class="meta-extra"><span class="sep"> · </span>Built with AI-assisted development</span></p>
         <ul>
           <li>Built a turntable-style web controller for Spotify where the record spins with playback, dragging the tonearm seeks, and dragging the record scratches it with sound synthesized in the Web Audio API.</li>
           <li>Wrote a React front end that polls the Spotify Web API adaptively (every 8 s while playing, 20 s when idle), fills in progress between polls, and backs off on rate limits using Spotify's Retry-After header, with an Express server handling the OAuth token exchange so the client secret never reaches the browser.</li>
@@ -78,7 +78,7 @@
 
       <article class="card">
         <h3>Fishy Diary</h3>
-        <p class="meta">Browser web app · Built with AI-assisted development | Oct 2026</p>
+        <p class="meta">Browser web app | Oct 2026<span class="meta-extra"><span class="sep"> · </span>Built with AI-assisted development</span></p>
         <ul>
           <li>Built a pixel-art fishing log that runs entirely in the browser, with no account or server, so anglers can record each catch with a photo, species, size, bait, and conditions.</li>
           <li>Auto-filled date, time, and GPS location from photo EXIF data, converted iPhone HEIC photos with a ~1 MB library loaded only on first use, and stored each photo in IndexedDB as a canvas-resized 1280px JPEG plus a 480px thumbnail to keep storage small.</li>
@@ -118,6 +118,19 @@
         </ul>
         <ul class="tags" aria-label="Tech used">
           <li>CloudFormation</li><li>VPC</li><li>EC2</li><li>ALB</li><li>Auto Scaling</li><li>DynamoDB</li><li>S3</li><li>Node.js</li><li>AWS SDK v3</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Election &amp; Oil Spill Prediction Models</h3>
+        <p class="meta">Machine learning | Fall 2025</p>
+        <ul>
+          <li>Built a scikit-learn logistic regression pipeline that classifies 3,112 U.S. counties by their 2016 presidential winner from 57 features, reaching 98.3% test accuracy and 94.3% on the minority class against an 85.8% majority-class baseline.</li>
+          <li>Compared OLS, LASSO, and decision-tree regressors for predicting county vote totals; the decision tree cut median absolute error by about half versus OLS while keeping national totals within 1%.</li>
+          <li>Detected rare oil spills (4% of samples) with class weighting, SMOTE, and PCA across logistic regression, SVM, and random forest models, evaluated with repeated stratified 10-fold cross-validation and ROC curves.</li>
+        </ul>
+        <ul class="tags" aria-label="Tech used">
+          <li>Python</li><li>scikit-learn</li><li>pandas</li><li>imbalanced-learn</li>
         </ul>
       </article>
 
@@ -204,6 +217,6 @@
   </section>
 </main>
 
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>
