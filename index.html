@@ -4,13 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daniel Seo | Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <meta name="description" content="Daniel Seo, software developer. Games in Unity, infrastructure on AWS, and web apps that run in the browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<div id="stars" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="stars" aria-hidden="true"><canvas id="starfield"></canvas></div>
 
 <header>
+  <p class="eyebrow">Software developer · Richmond, VA</p>
   <h1>Daniel Seo</h1>
   <p>I’m a software developer who likes building things end to end, from game mechanics to AWS infrastructure.</p>
   <div class="cta">
@@ -31,7 +38,7 @@
 
 <main>
   <section id="projects">
-    <h2>Projects</h2>
+    <h2><span class="idx">01</span>Projects</h2>
 
     <div class="cards">
       <article class="card">
@@ -113,9 +120,9 @@
   </section>
 
   <section id="experience">
-    <h2>Experience</h2>
+    <h2><span class="idx">02</span>Experience</h2>
 
-    <article>
+    <article class="entry">
       <h3>Marketing Director, <a href="https://koreazerofoundation.org/" target="_blank" rel="noopener">Korea Zero Foundation</a></h3>
       <p class="meta">Non-profit | 2023 to present</p>
       <ul>
@@ -125,7 +132,7 @@
       </ul>
     </article>
 
-    <article>
+    <article class="entry">
       <h3>Inventory Associate, CarMax</h3>
       <p class="meta">May 2025 to present</p>
       <ul>
@@ -136,8 +143,8 @@
   </section>
 
   <section id="education">
-    <h2>Education</h2>
-    <div class="school">
+    <h2><span class="idx">03</span>Education</h2>
+    <div class="school card">
       <img src="images/WMcypher.png" alt="William &amp; Mary cypher" class="school-logo" width="72">
       <div>
         <h3>College of William &amp; Mary</h3>
@@ -148,16 +155,29 @@
   </section>
 
   <section id="skills">
-    <h2>Skills</h2>
-    <ul>
-      <li><strong>Languages:</strong> Python, Java, C, C++, C#, SQL, JavaScript, TypeScript, HTML/CSS</li>
-      <li><strong>Cloud and DevOps:</strong> AWS (EC2, RDS, DynamoDB, VPC, ALB, Auto Scaling, CloudFormation), AWS SDK v3, Linux, Git</li>
-      <li><strong>Creative and media tools:</strong> Unity, Blender, Audacity, Adobe Premiere, CapCut</li>
-    </ul>
+    <h2><span class="idx">04</span>Skills</h2>
+    <div class="skill-group">
+      <h3>Languages</h3>
+      <ul class="tags">
+        <li>Python</li><li>Java</li><li>C</li><li>C++</li><li>C#</li><li>SQL</li><li>JavaScript</li><li>TypeScript</li><li>HTML/CSS</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Cloud and DevOps</h3>
+      <ul class="tags">
+        <li>AWS EC2</li><li>RDS</li><li>DynamoDB</li><li>VPC</li><li>ALB</li><li>Auto Scaling</li><li>CloudFormation</li><li>AWS SDK v3</li><li>Linux</li><li>Git</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Creative and media tools</h3>
+      <ul class="tags">
+        <li>Unity</li><li>Blender</li><li>Audacity</li><li>Adobe Premiere</li><li>CapCut</li>
+      </ul>
+    </div>
   </section>
 
   <section id="contact">
-    <h2>Contact</h2>
+    <h2><span class="idx">05</span>Contact</h2>
     <p>Richmond, VA</p>
     <p><a href="mailto:seo.daniel1022@gmail.com">seo.daniel1022@gmail.com</a></p>
     <p><a href="https://github.com/Dseo1022" target="_blank" rel="noopener">GitHub</a></p>
@@ -166,6 +186,6 @@
   </section>
 </main>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
