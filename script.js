@@ -229,7 +229,8 @@ let scrollProgress = 0;
 let shownProgress = 0;
 let colorProgress = 0;
 
-function buildStars() {
+// Match both canvases to the window without touching the stars
+function sizeSky() {
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   width = window.innerWidth;
   height = window.innerHeight;
@@ -238,6 +239,10 @@ function buildStars() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   nebula.width = Math.ceil(width * NEBULA_SCALE);
   nebula.height = Math.ceil(height * NEBULA_SCALE);
+}
+
+function buildStars() {
+  sizeSky();
 
   const count = width < 600 ? 60 : 120;
   stars = [];
@@ -494,11 +499,31 @@ window.addEventListener('scroll', function () {
   }
 }, { passive: true });
 
+// Phones fire resize events while the address bar slides in and out during
+// scrolling. Only a width change (like rotating) gets a fresh starfield; a height
+// change just resizes the canvases, so the stars stay put. Batched to one per frame.
+let resizeQueued = false;
+
 window.addEventListener('resize', function () {
-  buildStars();
-  drawNebula(reduceMotion ? 0 : performance.now());
-  measure();
-  onScroll();
+  if (resizeQueued) return;
+  resizeQueued = true;
+
+  window.requestAnimationFrame(function () {
+    resizeQueued = false;
+
+    if (window.innerWidth !== width) {
+      buildStars();
+    } else if (window.innerHeight !== height) {
+      sizeSky();
+    } else {
+      return;
+    }
+
+    drawNebula(reduceMotion ? 0 : performance.now());
+    if (reduceMotion) drawStars(0);
+    measure();
+    onScroll();
+  });
 });
 
 window.addEventListener('load', measure);
