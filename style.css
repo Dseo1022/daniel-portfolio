@@ -455,12 +455,15 @@ header {
     opacity 0.8s var(--ease);
 }
 
+/* Sized to the largest viewport (address bar hidden), so the sky doesn't
+   resize while a phone's address bar slides in and out during scrolling */
 #stars {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100lvh;
   z-index: -1;
   pointer-events: none;
   overflow: hidden;

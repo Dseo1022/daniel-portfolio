@@ -229,11 +229,17 @@ let scrollProgress = 0;
 let shownProgress = 0;
 let colorProgress = 0;
 
-// Match both canvases to the window without touching the stars
+// The sky's height, taken from the #stars layer. On phones that's the largest
+// viewport height, which stays the same while the address bar moves.
+function skyHeight() {
+  return starsEl.clientHeight || window.innerHeight;
+}
+
+// Match both canvases to the sky without touching the stars
 function sizeSky() {
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   width = window.innerWidth;
-  height = window.innerHeight;
+  height = skyHeight();
   canvas.width = width * dpr;
   canvas.height = height * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -465,7 +471,8 @@ function measure() {
 }
 
 function onScroll() {
-  const y = window.scrollY;
+  // iPhones report a negative scroll position while bouncing past the top
+  const y = Math.max(window.scrollY, 0);
   scrollProgress = Math.min(y / scrollMax, 1);
   progressEl.style.transform = 'scaleX(' + scrollProgress + ')';
 
@@ -511,9 +518,13 @@ window.addEventListener('resize', function () {
   window.requestAnimationFrame(function () {
     resizeQueued = false;
 
+    // The page's scroll length changes with the address bar, so always re-measure
+    measure();
+    onScroll();
+
     if (window.innerWidth !== width) {
       buildStars();
-    } else if (window.innerHeight !== height) {
+    } else if (skyHeight() !== height) {
       sizeSky();
     } else {
       return;
@@ -521,8 +532,6 @@ window.addEventListener('resize', function () {
 
     drawNebula(reduceMotion ? 0 : performance.now());
     if (reduceMotion) drawStars(0);
-    measure();
-    onScroll();
   });
 });
 
